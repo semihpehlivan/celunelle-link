@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Celunelle</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; }
+  body { display: grid; place-items: center; background: #22172A; color: #FCF3E6; font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif; text-align: center; }
+  main { padding: 32px; max-width: 26rem; }
+  .mark { font: italic 34px/1.1 Georgia, "Times New Roman", serif; letter-spacing: 0.02em; margin: 0 0 12px; }
+  .mark::before { content: "✦ "; color: #E2C58F; font-style: normal; font-size: 0.6em; vertical-align: 0.25em; }
+  p { margin: 0; color: rgba(252, 243, 230, 0.72); }
+</style>
+</head>
+<body>
+<main>
+  <h1 class="mark">Celunelle</h1>
+  <p id="line">Your sky, read for you. Coming soon to the App Store.</p>
+</main>
+<script>
+  // Fill these in when the app is on the App Store (App Store Connect › Analytics › Campaign links).
+  var APP_STORE_ID = '';
+  var PROVIDER_TOKEN = '';
+  var tr = (navigator.language || '').toLowerCase().indexOf('tr') === 0;
+  if (tr) {
+    document.documentElement.lang = 'tr';
+    document.getElementById('line').textContent = 'Gökyüzün, sana göre okunmuş. Yakında App Store’da.';
+  }
+  // .../s/<source>/<template> -> ct=<source>_<template> (letters, digits, - and _ only; at most 40 characters).
+  // Works at the site root and under a project path (GitHub Pages: /celunelle-link/s/...).
+  var parts = location.pathname.split('/').filter(Boolean);
+  var at = parts.indexOf('s');
+  var ct = at >= 0 ? parts.slice(at + 1, at + 3).join('_').replace(/[^a-z0-9_-]/gi, '').slice(0, 40) : '';
+  if (APP_STORE_ID) {
+    var url = 'https://apps.apple.com/app/id' + APP_STORE_ID + (PROVIDER_TOKEN && ct ? '?pt=' + PROVIDER_TOKEN + '&ct=' + ct + '&mt=8' : '');
+    location.replace(url);
+  }
+</script>
+</body>
+</html>
